@@ -22,6 +22,16 @@ app.use(cors({
 
 app.use(express.json());
 
+// Root endpoint for browser & status check
+app.get('/', (req, res) => {
+  res.json({
+    status: 'online',
+    message: 'Local Service Finder Backend API & Socket.io Server',
+    health: '/api/v1/health',
+    frontendUrl: 'http://localhost:3000'
+  });
+});
+
 // Socket.io initialization
 const io = new Server(server, {
   cors: {
