@@ -4,8 +4,20 @@ import bcrypt from 'bcryptjs';
 import { store } from '../db/store.js';
 import { config } from '../config.js';
 import { v4 as uuidv4 } from 'uuid';
+import { authenticateToken } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// GET /api/v1/auth/me - Get current logged-in user session
+router.get('/me', authenticateToken, (req, res) => {
+  const providerData = req.user.role === 'provider' ? store.providers.find(p => p.id === req.user.id) : null;
+  res.json({
+    user: {
+      ...req.user,
+      provider: providerData
+    }
+  });
+});
 
 // Register
 router.post('/register', async (req, res) => {
@@ -124,7 +136,7 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Phone OTP send / verify endpoints (Section 2.1)
+// Phone OTP send / verify endpoints
 router.post('/otp/send', (req, res) => {
   const { phone } = req.body;
   res.json({ message: 'OTP sent successfully to ' + (phone || 'user'), otpCode: '123456' });

@@ -78,81 +78,63 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
   };
 
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: 'rgba(17, 24, 39, 0.65)',
-      backdropFilter: 'blur(6px)',
-      zIndex: 9999,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '20px'
-    }}>
-      <div className="glass-panel" style={{
+    <div className="modal-overlay">
+      <div className="modal-content glass-panel" style={{
         width: '100%',
         maxWidth: '460px',
         padding: '32px',
         position: 'relative',
-        background: '#FFFFFF',
-        borderRadius: '24px',
-        boxShadow: '0 20px 50px rgba(0, 204, 150, 0.15)'
+        background: 'var(--bg-card)',
+        borderRadius: 'var(--radius-xl)',
+        boxShadow: 'var(--shadow-xl)'
       }}>
         {/* Close Button */}
-        <button onClick={onClose} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: '#9CA3AF', cursor: 'pointer' }}>
+        <button onClick={onClose} style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
           <X size={20} />
         </button>
 
         {/* Modal Header */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div style={{
-            background: 'linear-gradient(135deg, #00CC96 0%, #059669 100%)',
-            width: '54px',
-            height: '54px',
-            borderRadius: '16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 12px',
-            boxShadow: '0 4px 14px rgba(0, 204, 150, 0.3)'
           }}>
-            <ShieldCheck size={28} color="white" />
+            <ShieldCheck size={32} color="var(--accent-primary)" />
           </div>
           
-          <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#111827' }}>
+          <h2 style={{ fontSize: '24px', fontWeight: '600', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
             {mode === 'login' ? 'Welcome Back' : 'Create Account'}
           </h2>
-          <p style={{ fontSize: '13px', color: '#6B7280', marginTop: '2px' }}>
-            {mode === 'login' ? 'Sign in to access your bookings & services' : 'Join Local Service Finder platform today'}
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginTop: '4px' }}>
+            {mode === 'login' ? 'Sign in to access your bookings & services' : 'Join Local Service Finder today'}
           </p>
         </div>
 
         {/* Mode Switcher Tabs (Login vs Register) */}
         <div style={{
           display: 'flex',
-          background: '#F3F4F6',
+          background: 'var(--bg-muted, #F3F4F6)',
           padding: '4px',
-          borderRadius: '9999px',
-          marginBottom: '20px',
-          border: '1px solid #E5E7EB'
+          borderRadius: 'var(--radius-pill)',
+          marginBottom: '24px',
+          border: '1px solid var(--border-color)'
         }}>
           <button
             type="button"
             onClick={() => { setMode('login'); setErrorMsg(''); }}
             style={{
               flex: 1,
-              background: mode === 'login' ? '#FFFFFF' : 'transparent',
-              color: mode === 'login' ? '#111827' : '#6B7280',
+              background: mode === 'login' ? 'var(--bg-card)' : 'transparent',
+              color: mode === 'login' ? 'var(--text-primary)' : 'var(--text-secondary)',
               border: 'none',
               padding: '8px',
-              borderRadius: '9999px',
-              fontWeight: '700',
-              fontSize: '13px',
+              borderRadius: 'var(--radius-pill)',
+              fontWeight: '500',
+              fontSize: '14px',
               cursor: 'pointer',
-              boxShadow: mode === 'login' ? '0 2px 8px rgba(0,0,0,0.05)' : 'none',
+              boxShadow: mode === 'login' ? 'var(--shadow-sm)' : 'none',
               transition: 'all 0.2s'
             }}
           >
@@ -164,15 +146,15 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
             onClick={() => { setMode('register'); setErrorMsg(''); }}
             style={{
               flex: 1,
-              background: mode === 'register' ? '#FFFFFF' : 'transparent',
-              color: mode === 'register' ? '#111827' : '#6B7280',
+              background: mode === 'register' ? 'var(--bg-card)' : 'transparent',
+              color: mode === 'register' ? 'var(--text-primary)' : 'var(--text-secondary)',
               border: 'none',
               padding: '8px',
-              borderRadius: '9999px',
-              fontWeight: '700',
-              fontSize: '13px',
+              borderRadius: 'var(--radius-pill)',
+              fontWeight: '500',
+              fontSize: '14px',
               cursor: 'pointer',
-              boxShadow: mode === 'register' ? '0 2px 8px rgba(0,0,0,0.05)' : 'none',
+              boxShadow: mode === 'register' ? 'var(--shadow-sm)' : 'none',
               transition: 'all 0.2s'
             }}
           >
@@ -185,12 +167,12 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           <div style={{
             background: '#FEE2E2',
             border: '1px solid #FCA5A5',
-            color: '#DC2626',
-            padding: '10px 14px',
-            borderRadius: '12px',
-            fontSize: '13px',
-            fontWeight: '600',
-            marginBottom: '16px',
+            color: 'var(--color-danger)',
+            padding: '12px 16px',
+            borderRadius: 'var(--radius-md)',
+            fontSize: '14px',
+            fontWeight: '500',
+            marginBottom: '20px',
             textAlign: 'center'
           }}>
             {errorMsg}
@@ -200,51 +182,53 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
         <form onSubmit={handleSubmit}>
           {/* Register Role Selector */}
           {mode === 'register' && (
-            <div style={{ marginBottom: '16px' }}>
-              <label style={{ fontSize: '11px', fontWeight: '800', color: '#4B5563', display: 'block', marginBottom: '6px' }}>
-                REGISTER AS
+            <div style={{ marginBottom: '20px' }}>
+              <label style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>
+                Account type
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <button
                   type="button"
                   onClick={() => setRole('customer')}
                   style={{
-                    background: role === 'customer' ? '#E6F7F2' : '#F9FAFB',
-                    border: `1.5px solid ${role === 'customer' ? '#00CC96' : '#E5E7EB'}`,
-                    padding: '10px',
-                    borderRadius: '12px',
-                    color: role === 'customer' ? '#059669' : '#4B5563',
-                    fontWeight: '700',
-                    fontSize: '13px',
+                    background: role === 'customer' ? 'var(--accent-soft, #EEF2FF)' : 'var(--bg-input)',
+                    border: `1.5px solid ${role === 'customer' ? 'var(--accent-primary)' : 'var(--border-color)'}`,
+                    padding: '12px',
+                    borderRadius: 'var(--radius-md)',
+                    color: role === 'customer' ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                    fontWeight: '500',
+                    fontSize: '14px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '6px'
+                    gap: '8px',
+                    transition: 'all 0.2s'
                   }}
                 >
-                  <User size={15} /> Customer
+                  <User size={16} /> Customer
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setRole('provider')}
                   style={{
-                    background: role === 'provider' ? '#E6F7F2' : '#F9FAFB',
-                    border: `1.5px solid ${role === 'provider' ? '#00CC96' : '#E5E7EB'}`,
-                    padding: '10px',
-                    borderRadius: '12px',
-                    color: role === 'provider' ? '#059669' : '#4B5563',
-                    fontWeight: '700',
-                    fontSize: '13px',
+                    background: role === 'provider' ? 'var(--accent-soft, #EEF2FF)' : 'var(--bg-input)',
+                    border: `1.5px solid ${role === 'provider' ? 'var(--accent-primary)' : 'var(--border-color)'}`,
+                    padding: '12px',
+                    borderRadius: 'var(--radius-md)',
+                    color: role === 'provider' ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                    fontWeight: '500',
+                    fontSize: '14px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '6px'
+                    gap: '8px',
+                    transition: 'all 0.2s'
                   }}
                 >
-                  <Briefcase size={15} /> Service Provider
+                  <Briefcase size={16} /> Provider
                 </button>
               </div>
             </div>
@@ -252,67 +236,67 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
 
           {/* Full Name field (Register only) */}
           {mode === 'register' && (
-            <div style={{ marginBottom: '14px' }}>
-              <label style={{ fontSize: '11px', fontWeight: '800', color: '#4B5563', display: 'block', marginBottom: '4px' }}>FULL NAME</label>
-              <div style={{ display: 'flex', alignItems: 'center', background: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '10px 14px', gap: '10px' }}>
-                <User size={18} color="#9CA3AF" />
+            <div style={{ marginBottom: '16px' }}>
+              <label style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>Full name</label>
+              <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-input)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '10px 14px', gap: '10px' }}>
+                <User size={18} color="var(--text-muted)" />
                 <input
                   type="text"
                   placeholder="e.g. Alex Morgan"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
-                  style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: '#111827' }}
+                  style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: 'var(--text-primary)', fontWeight: '500' }}
                 />
               </div>
             </div>
           )}
 
           {/* Email field */}
-          <div style={{ marginBottom: '14px' }}>
-            <label style={{ fontSize: '11px', fontWeight: '800', color: '#4B5563', display: 'block', marginBottom: '4px' }}>EMAIL ADDRESS</label>
-            <div style={{ display: 'flex', alignItems: 'center', background: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '10px 14px', gap: '10px' }}>
-              <Mail size={18} color="#9CA3AF" />
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>Email address</label>
+            <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-input)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '10px 14px', gap: '10px' }}>
+              <Mail size={18} color="var(--text-muted)" />
               <input
                 type="email"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: '#111827' }}
+                style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: 'var(--text-primary)', fontWeight: '500' }}
               />
             </div>
           </div>
 
           {/* Phone field (Register only) */}
           {mode === 'register' && (
-            <div style={{ marginBottom: '14px' }}>
-              <label style={{ fontSize: '11px', fontWeight: '800', color: '#4B5563', display: 'block', marginBottom: '4px' }}>PHONE NUMBER</label>
-              <div style={{ display: 'flex', alignItems: 'center', background: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '10px 14px', gap: '10px' }}>
-                <Phone size={18} color="#9CA3AF" />
+            <div style={{ marginBottom: '16px' }}>
+              <label style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>Phone number</label>
+              <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-input)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '10px 14px', gap: '10px' }}>
+                <Phone size={18} color="var(--text-muted)" />
                 <input
                   type="tel"
                   placeholder="+1 (555) 019-2834"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: '#111827' }}
+                  style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: 'var(--text-primary)', fontWeight: '500' }}
                 />
               </div>
             </div>
           )}
 
           {/* Password field */}
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ fontSize: '11px', fontWeight: '800', color: '#4B5563', display: 'block', marginBottom: '4px' }}>PASSWORD</label>
-            <div style={{ display: 'flex', alignItems: 'center', background: '#F9FAFB', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '10px 14px', gap: '10px' }}>
-              <Lock size={18} color="#9CA3AF" />
+          <div style={{ marginBottom: '24px' }}>
+            <label style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>Password</label>
+            <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-input)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '10px 14px', gap: '10px' }}>
+              <Lock size={18} color="var(--text-muted)" />
               <input
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: '#111827' }}
+                style={{ background: 'none', border: 'none', outline: 'none', width: '100%', fontSize: '14px', color: 'var(--text-primary)', fontWeight: '500' }}
               />
             </div>
           </div>
@@ -321,27 +305,27 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           <button
             type="submit"
             disabled={isLoading}
-            className="btn-emerald"
-            style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '15px', marginBottom: '16px' }}
+            className="btn-primary"
+            style={{ width: '100%', justifyContent: 'center', padding: '12px', fontSize: '15px', marginBottom: '20px' }}
           >
-            {isLoading ? 'Processing...' : (mode === 'login' ? 'Sign In to Account' : 'Complete Registration')}
-            <ArrowRight size={18} />
+            {isLoading ? 'Processing...' : (mode === 'login' ? 'Sign In' : 'Create Account')}
+            {!isLoading && <ArrowRight size={18} />}
           </button>
         </form>
 
         {/* Demo Fast Login Helper */}
-        <div style={{ paddingTop: '16px', borderTop: '1px dashed #E5E7EB', textAlign: 'center' }}>
-          <span style={{ fontSize: '11px', color: '#6B7280', fontWeight: '700', display: 'block', marginBottom: '8px' }}>
-            ⚡ QUICK ONE-CLICK DEMO ACCOUNTS
+        <div style={{ paddingTop: '20px', borderTop: '1px solid var(--border-color)', textAlign: 'center' }}>
+          <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: '500', display: 'block', marginBottom: '12px' }}>
+            Demo accounts
           </span>
           <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
-            <button onClick={() => handleQuickDemoLogin('customer')} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '11px' }}>
+            <button type="button" onClick={() => handleQuickDemoLogin('customer')} className="btn-secondary" style={{ padding: '8px 12px', fontSize: '12px', fontWeight: '500' }}>
               Customer
             </button>
-            <button onClick={() => handleQuickDemoLogin('provider')} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '11px' }}>
+            <button type="button" onClick={() => handleQuickDemoLogin('provider')} className="btn-secondary" style={{ padding: '8px 12px', fontSize: '12px', fontWeight: '500' }}>
               Provider
             </button>
-            <button onClick={() => handleQuickDemoLogin('admin')} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '11px' }}>
+            <button type="button" onClick={() => handleQuickDemoLogin('admin')} className="btn-secondary" style={{ padding: '8px 12px', fontSize: '12px', fontWeight: '500' }}>
               Admin
             </button>
           </div>

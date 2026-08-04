@@ -1,7 +1,16 @@
 import express from 'express';
 import { store } from '../db/store.js';
+import { authenticateToken, requireRole, optionalAuth } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
+
+// GET /api/v1/admin/categories - Publicly accessible categories list
+router.get('/categories', (req, res) => {
+  res.json(store.categories);
+});
+
+// All following admin endpoints require valid JWT & 'admin' role
+router.use(authenticateToken, requireRole('admin'));
 
 // GET /api/v1/admin/analytics/overview
 router.get('/analytics/overview', (req, res) => {
@@ -31,7 +40,7 @@ router.get('/disputes', (req, res) => {
   res.json(disputedBookings);
 });
 
-// PATCH /api/v1/providers/:id/status - Approve or reject provider verification
+// PATCH /api/v1/admin/providers/:id/status - Approve or reject provider verification
 router.patch('/providers/:id/status', (req, res) => {
   const provider = store.providers.find(p => p.id === req.params.id);
   if (!provider) return res.status(404).json({ error: 'Provider not found' });
@@ -60,11 +69,6 @@ router.post('/surge', (req, res) => {
   store.surgeWindows.push(surgeWindow);
 
   res.status(201).json({ message: 'Surge pricing window activated', surgeWindow });
-});
-
-// GET /api/v1/categories
-router.get('/categories', (req, res) => {
-  res.json(store.categories);
 });
 
 export default router;
